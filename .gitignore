@@ -1,10 +1,19 @@
 out/
 node_modules/
 .DS_Store
-# 本物の名簿（個人情報）
-roster.csv
-roster.*.csv
+# ---- 公開リポジトリに含めないもの（個人情報・実際の校名） ----
+# 本番の名簿・元の Excel・実際の校名を入れた設定は private/ にまとめて置く
+private/
+# private/ の外に置いてしまった場合の保険
+# 名簿（CSV・Excel）。リポジトリに置く名簿は架空データのサンプルだけ
+*.csv
 !samples/roster.sample.csv
+*.xlsx
+*.xls
+*.xlsm
+*.numbers
+# 実際の校名を入れた設定（card.yaml のコピー）
+*.local.yaml
 event.toml
 # 公開用の個別カード（中間生成物。公開するのは samples/public/overview.png のみ）
 samples/public/cards/

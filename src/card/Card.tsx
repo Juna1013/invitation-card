@@ -87,7 +87,8 @@ function Field({ label, value, size, href, hint }: { label: string; value: strin
  * props は共通情報・文言（ラベル）・1人分・導出済みテーマだけ。色は CSS 変数でのみ受け取る。
  */
 export function Card({ event, labels, person, tokens, linkHint = false }: CardProps) {
-  const recipient = `${person.name} ${labels.honorific}`;
+  // 「〇〇先生」のように敬称を含む名前には、敬称（様）を重ねない
+  const recipient = /先生$/.test(person.name) ? person.name : `${person.name} ${labels.honorific}`;
   return (
     <div className="sheet" style={tokens as CSSProperties}>
       <div className="card">

@@ -94,7 +94,7 @@ public_masks:                      # 公開用の画像で伏せる語句 → �
 
 - 通し番号は**全クラス通しで 001 から**。列が無ければ CSV の行順に自動採番
 - 文字コードは UTF-8（BOM 可）と CP932（Excel 由来）を自動判別
-- 氏名・クラスの前後の空白、全角/半角スペースは正規化
+- 氏名・クラスの前後の空白は除き、全角/半角スペースは半角スペース1つに正規化（苗字と名前の間は半角スペース）
 - ふりがなは扱わない
 
 ## 4. カードの設計（固定）
@@ -199,7 +199,7 @@ invitation-card/
 
 設計上のルール：`Card` は `event`（共通情報）、`person`（1人分）、`tokens`（導出済みの色）だけを受け取る純粋な表示コンポーネントにする。「デザイン共通」を構造で保証する。
 
-実行イメージ：`npm run generate -- roster.csv --config card.yaml -o out/`
+実行イメージ：`npm run generate -- private/roster.csv --config private/card.local.yaml -o out/`（引数を省略すると、この既定値で実行する。`private/` は Git 管理外）
 
 ## 6. 処理フロー
 
