@@ -60,6 +60,7 @@ event:
 
 | コマンド | 内容 |
 |---|---|
+| `npm run generate -- roster.csv --config card.local.yaml -o out/` | 名簿の全員分のカード画像（PNG）を `out/` に出力。全行を先に検証し、エラーがあれば生成しない |
 | `npm run sample` | サンプルのカード画像（PNG）を `samples/cards/` に出力 |
 | `npm run sample:pdf` | 場所欄が地図リンクになる PDF を `samples/pdf/` に出力 |
 | `npm run overview` | 9クラスの一覧画像を `samples/overview.png` に出力（先に `npm run sample:pdf` を実行） |
@@ -68,6 +69,8 @@ event:
 
 - 画像（PNG）にはクリックできるリンクを埋め込めません。リンクが必要な場合は PDF を使うか、メール本文に `map_url` を記載してください。
 - 公開用で伏せる語句は、`card.yaml` の `public_masks` で指定します。
+- 本番の生成には、`card.yaml` をコピーして実際の校名を入れた `card.local.yaml` を使います（Git 管理外）。名簿の `roster.csv` と出力先の `out/` も Git 管理外です。
+- 名簿の氏名が「先生」で終わる場合は、敬称（様）を付けません。
 
 ## License 📄
 

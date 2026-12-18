@@ -6,6 +6,8 @@ roster.csv
 roster.*.csv
 !samples/roster.sample.csv
 event.toml
+# 実際の校名を入れた設定（card.yaml のコピー）
+card.local.yaml
 # 公開用の個別カード（中間生成物。公開するのは samples/public/overview.png のみ）
 samples/public/cards/
 samples/public/pdf/
