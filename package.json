@@ -4,6 +4,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "generate": "tsx scripts/generate.ts",
     "sample": "tsx scripts/render-sample.ts",
     "sample:pdf": "tsx scripts/render-sample.ts --pdf",
     "sample:pdf:public": "tsx scripts/render-sample.ts --pdf --public",
