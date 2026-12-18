@@ -35,8 +35,8 @@ const COLUMNS = {
   className: ['当時のクラス', 'クラス', '区分', 'class'],
   no: ['番号', 'ナンバー', 'no'],
 };
-/** 前後の空白を除き、連続する全角/半角スペースを全角1つにまとめる */
-const normalize = (s: string) => s.trim().replace(/[ 　]+/g, '　');
+/** 前後の空白を除き、連続する全角/半角スペースを半角1つにまとめる（苗字と名前の間は半角スペース） */
+const normalize = (s: string) => s.trim().replace(/[ 　]+/g, ' ');
 
 const text = new TextDecoder('utf-8', { fatal: true }).decode(await readFile(rosterPath)).replace(/^\uFEFF/, '');
 const [header, ...lines] = text.split(/\r?\n/).filter((l) => l.trim() !== '');
