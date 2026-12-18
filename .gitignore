@@ -2,6 +2,9 @@ out/
 node_modules/
 .DS_Store
 # ---- 公開リポジトリに含めないもの（個人情報・実際の校名） ----
+# 本番の名簿・元の Excel・実際の校名を入れた設定は private/ にまとめて置く
+private/
+# private/ の外に置いてしまった場合の保険
 # 名簿（CSV・Excel）。リポジトリに置く名簿は架空データのサンプルだけ
 *.csv
 !samples/roster.sample.csv

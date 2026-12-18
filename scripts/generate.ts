@@ -1,9 +1,9 @@
 /**
  * 名簿 CSV と設定ファイルから、一人1枚の招待カード PNG を一括生成する。
- * 実行: npm run generate -- roster.csv --config card.local.yaml -o out/
+ * 実行: npm run generate -- private/roster.csv --config private/card.local.yaml -o out/
  *
  * 全行を先に検証し、エラーが1件でもあれば生成しない。
- * 実際の校名を入れた設定は card.local.yaml（Git 管理外）に置く。
+ * 本番の名簿と実際の校名を入れた設定は private/（Git 管理外）に置く。引数を省略するとそこを読む。
  */
 import { mkdir, readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
@@ -20,11 +20,11 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
-    config: { type: 'string', short: 'c', default: 'card.yaml' },
+    config: { type: 'string', short: 'c', default: 'private/card.local.yaml' },
     out: { type: 'string', short: 'o', default: 'out' },
   },
 });
-const rosterPath = resolve(positionals[0] ?? 'roster.csv');
+const rosterPath = resolve(positionals[0] ?? 'private/roster.csv');
 const outDir = resolve(values.out!);
 const { event, labels, classColors } = await loadConfig(resolve(values.config!));
 

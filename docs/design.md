@@ -199,7 +199,7 @@ invitation-card/
 
 設計上のルール：`Card` は `event`（共通情報）、`person`（1人分）、`tokens`（導出済みの色）だけを受け取る純粋な表示コンポーネントにする。「デザイン共通」を構造で保証する。
 
-実行イメージ：`npm run generate -- roster.csv --config card.yaml -o out/`
+実行イメージ：`npm run generate -- private/roster.csv --config private/card.local.yaml -o out/`（引数を省略すると、この既定値で実行する。`private/` は Git 管理外）
 
 ## 6. 処理フロー
 
